@@ -1,14 +1,14 @@
 ---
+name: start-working-on-issue
+description: Start working on a GitHub issue end-to-end: fetch, analyze, implement, test, and create PR. Use when picking up a GitHub issue to work on.
 allowed-tools: Bash(gh issue:*), Bash(gh pr create:*), Bash(git:*), Bash(npm test:*), Bash(npm run lint:*), Read, Edit, MultiEdit, Write, Glob, Grep
-description: Start working on a GitHub issue
-argument-hint: "Issue number (e.g., '197')"
 ---
 
 # GitHub Issue Workflow for Issue #$ARGUMENT$
 
 ## Setup Phase
 1. Fetch latest branches: `git fetch origin`
-2. Get issue details 
+2. Get issue details
    - Fetch issue title: `gh issue view $ARGUMENT$ --json title -q .title`
 
 ## Analysis Phase

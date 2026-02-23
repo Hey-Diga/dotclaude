@@ -1,6 +1,7 @@
 ---
+name: commit
+description: Create git commits from current changes using Conventional Commits format. Use when ready to commit staged or unstaged changes.
 allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git commit:*), Bash(git branch:*), Bash(git diff:*), Bash(git log:*)
-description: Create a git commit
 ---
 # Commit Changes
 
