@@ -1,7 +1,7 @@
 ---
+name: review-pr-comments
+description: Review and apply Claude's PR feedback interactively. Use after receiving a Claude Code review on a PR to triage and implement feedback.
 allowed-tools: Bash(gh pr:*), Bash(gh api:*), Bash(git checkout:*), Bash(git pull:*), Read, Edit, MultiEdit, Write
-description: Review and apply Claude's PR feedback interactively
-argument-hint: "PR number (e.g., '123')"
 ---
 
 # GitHub PR Workflow for PR #$ARGUMENT$

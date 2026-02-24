@@ -1,7 +1,7 @@
 ---
+name: gh-issue
+description: Create a new GitHub issue for a feature, bug, or chore. Use when you have an idea, bug report, or task that needs a GitHub issue with analysis and solution options.
 allowed-tools: Bash(gh issue create:*), Glob, Grep, Read, WebSearch
-description: Create a new GitHub issue for a feature, bug, or chore
-argument-hint: "Feature/bug/chore idea (e.g., 'Add dark mode toggle')"
 ---
 
 # Create New GitHub Issue for Feature
@@ -17,7 +17,7 @@ Feature/Bug/Chore idea: $ARGUMENT$
 ## Step 2: Clarification
 Ask me questions about anything unclear:
 - User scenarios
-- Edge cases  
+- Edge cases
 - Integration requirements
 - Performance needs
 - Dependencies
@@ -52,7 +52,7 @@ What specific benefits will users get? Give concrete examples.
 #### Option 1: [Name]
 - Description: How it works
 - Pros: Benefits
-- Cons: Drawbacks  
+- Cons: Drawbacks
 - Files to modify: [list specific files]
 
 #### Option 2: [Name]

@@ -1,6 +1,7 @@
 ---
+name: create-pr
+description: Create a pull request from the current branch with quality checks. Use when changes are ready for review, after committing.
 allowed-tools: Bash(gh pr:*), Bash(git:*), Bash(npm test:*), Bash(npm run lint:*), Bash(npm run typecheck:*), Read, Glob, Grep
-description: Create a pull request from the current branch
 ---
 
 # Create Pull Request
@@ -91,8 +92,11 @@ After approval, create the PR using:
 gh pr create \
   --title "[Type] Clear, descriptive title" \
   --body "Full PR description from step 5" \
-  --base main
+  --base main \
+  --draft
 ```
+
+Note: PRs are created as drafts by default to allow for final review before requesting feedback.
 
 ### 9. Post-Creation
 - Show me the PR URL
