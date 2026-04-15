@@ -1,14 +1,14 @@
 ---
 name: test-coverage-improve
-description: Analyze and improve test coverage for the codebase targeting 80%+. Use when coverage is low or after adding new untested code.
+description: "Identify uncovered code paths, generate unit tests, and produce coverage reports targeting 80%+. Use when code coverage is low, unit tests are missing, after adding new untested code, or when a coverage report is needed."
 allowed-tools: Bash(npm test:*), Task, Read, Edit, MultiEdit, Write, Glob, Grep
 ---
 
-# Test Coverage Enhancement Task
+# Test Coverage Enhancement
 
-Please analyze and improve the test coverage for this codebase following the established testing strategy. Run `npm test -- --coverage` to get current coverage and target ≥80% coverage.
+The agent analyzes and improves test coverage for this codebase following the established testing strategy. It runs `npm test -- --coverage` to get current coverage and targets ≥80% coverage.
 
-Use parallel subagents to run tests and improve coverage.
+Parallel subagents should be used to run tests and improve coverage.
 
 ## 1. Coverage Analysis & Strategy
 - Run `npm test -- --coverage` to identify gaps in coverage
@@ -111,24 +111,7 @@ expect(mockUtil.inspect).toHaveBeenCalledWith(testObj, {
 // process.env.NODE_ENV = "development"; // TypeScript error
 ```
 
-## 6. Test Quality Standards
-
-### Arrange-Act-Assert Structure
-- **Arrange:** Set up test data and mocks
-- **Act:** Execute the function/behavior being tested
-- **Assert:** Verify expected outcomes and side effects
-
-### Descriptive Naming
-- Use clear `describe` blocks that explain the component/function context
-- Write `it`/`test` descriptions that read like specifications
-- Group related tests logically
-
-### Mock Cleanup
-- Always restore spies and mocks in `afterAll` or `afterEach`
-- Isolate tests to avoid shared state
-- Clear mocks between tests when needed
-
-## 7. Implementation Checklist
+## 6. Implementation Checklist
 
 For each file with coverage gaps:
 - [ ] Check if it's a repository (skip if yes)
@@ -136,12 +119,11 @@ For each file with coverage gaps:
 - [ ] Mock all external dependencies appropriately
 - [ ] Write tests covering happy path and edge cases
 - [ ] Use Spanish business context in test data
-- [ ] Follow AAA pattern with clear descriptions
 - [ ] Test error handling and boundary conditions
 - [ ] Verify mock calls with expected parameters
 - [ ] Clean up mocks and spies properly
 
-## 8. Coverage Verification
+## 7. Coverage Verification
 
 After implementing tests:
 - Run `npm test -- --coverage` to verify improvement
@@ -149,4 +131,4 @@ After implementing tests:
 - Focus on statement, branch, and function coverage
 - Address any remaining critical gaps
 
-Start by analyzing current coverage, then systematically address gaps while strictly following the mocking strategy and using realistic Spanish business data.
+The agent starts by analyzing current coverage, then systematically addresses gaps while strictly following the mocking strategy and using realistic Spanish business data.
