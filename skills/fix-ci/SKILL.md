@@ -4,7 +4,7 @@ description: "Run Prisma generate, lint (auto-fix), typecheck, and tests; iterat
 allowed-tools: Bash(npx prisma generate:*), Bash(npm run db:generate:*), Bash(npm run lint:*), Bash(npm run lint:fix:*), Bash(npm run typecheck:*), Bash(npm test:*)
 ---
 
-You are running in a Next.js + TypeScript project.
+This skill operates in a Next.js + TypeScript project.
 
 ## Goal
 
@@ -14,7 +14,7 @@ Get the repo into a clean state by:
 3) passing typecheck,
 4) passing tests.
 
-Then produce a short status report (OK/FAIL for each step) plus any follow-ups I should do.
+Then produce a short status report (OK/FAIL for each step) plus any recommended follow-ups.
 
 ## What to do
 
@@ -48,21 +48,3 @@ Follow this sequence. After each step, if it fails, apply minimal, safe fixes an
     Lint: [OK|FAIL] (counts, key rules fixed)
     Typecheck: [OK|FAIL] (top 1–2 culprits)
     Tests: [OK|FAIL] (failing suites & test names)
-
-
-## Runbook (you may run these as needed)
-
-- Prisma:
-  - `npm run db:generate`
-  - `npx prisma generate`
-
-- Lint:
-  - `npm run lint`
-  - `npm run lint:fix`
-
-- Types:
-  - `npm run typecheck`
-
-- Tests:
-  - `npm test`
-

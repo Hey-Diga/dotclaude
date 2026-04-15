@@ -1,124 +1,100 @@
 ---
 name: review-pr-comments
-description: Review and apply Claude's PR feedback interactively. Use after receiving a Claude Code review on a PR to triage and implement feedback.
+description: "Review pull request code review comments and address feedback on PR #$ARGUMENT$. The agent resolves review comments, applies suggested code changes, dismisses or acknowledges feedback, and documents decisions for the specified pull request."
 allowed-tools: Bash(gh pr:*), Bash(gh api:*), Bash(git checkout:*), Bash(git pull:*), Read, Edit, MultiEdit, Write
 ---
 
-# GitHub PR Workflow for PR #$ARGUMENT$
+# Review PR Comments for PR #$ARGUMENT$
 
 ## Primary Task
-Retrieve the latest Claude review comment from the specified pull request and initiate an interactive conversation to help me decide which feedback items to apply.
+The agent retrieves the latest review comments from PR #$ARGUMENT$, categorizes each feedback item, and guides the user through triaging and implementing changes.
 
 ## Step-by-Step Instructions
 
-### 1. Get PR Review Information
-- Fetch the latest Claude review comment from the specified PR
-- Parse and organize the feedback items clearly
-- Identify the scope and nature of each suggestion
+### 1. Fetch PR Review Comments
 
-### 2. Get last changes and move to branch
-- Go to main branch and fetch the latest changes.
+The agent fetches all review comments and organizes them by category.
 
 ```bash
-git checkout main
-git pull --rebase
-```
+# Get all review comments with full context
+gh api repos/{owner}/{repo}/pulls/$ARGUMENT$/reviews --jq '.[].body'
 
-- Checkout to the pull request branch.
+# Get inline review comments
+gh api repos/{owner}/{repo}/pulls/$ARGUMENT$/comments --jq '.[] | {path: .path, line: .diff_hunk, body: .body}'
 
-```bash
-git checkout PULL_REQUEST_BRANCH_NAME
-```
-
-### 3. Present Feedback Summary
-Display the review feedback in a structured format:
-- **Critical Issues**: Security, bugs, or breaking changes
-- **Code Quality**: Performance, maintainability, best practices
-- **Style/Convention**: Formatting, naming, documentation
-- **Suggestions**: Nice-to-have improvements or alternatives
-
-### 4. Interactive Discussion Framework
-For each feedback item, ask me:
-- Do you agree with this feedback? (Yes/No/Partially)
-- What's your reasoning for applying or not applying it?
-- Are there any constraints or context I should consider?
-- Would you like me to help implement this change?
-
-### 5. Decision Tracking
-Keep track of:
-- ✅ Feedback to implement
-- ❌ Feedback to skip (with reasoning)
-- ⚠️ Feedback that needs clarification
-- 🔄 Feedback requiring further discussion
-
-### 6. Implementation Planning
-For accepted feedback:
-- Prioritize changes by impact and effort
-- Identify dependencies between changes
-- Suggest implementation order
-- Offer to help with code modifications
-
-### 7. Document Decisions in PR
-Write a summary comment in the PR that includes:
-- Overview of review feedback received
-- Decision rationale for each feedback item
-- List of changes that will be implemented
-- List of feedback items declined (with reasons)
-- Timeline or next steps for implementation
-
-## GitHub CLI Commands Reference
-
-### Viewing PR Reviews
-```bash
-# List all reviews for a PR
-gh pr review list $ARGUMENT$
-
-# View specific review details
+# View PR details and all comments
 gh pr view $ARGUMENT$ --comments
-
-# Get PR review comments in JSON format
-gh api repos/:owner/:repo/pulls/[PR_NUMBER]/reviews
 ```
 
-### Commenting on PRs
+**Validation**: Confirm the API calls returned valid JSON and at least one review exists. If no reviews are found, notify the user and stop.
+
+### 2. Check Out the PR Branch
+
+The agent checks out the PR branch directly:
+
 ```bash
-# Add a general comment to PR
-gh pr comment $ARGUMENT$ --body "Your comment text"
+gh pr checkout $ARGUMENT$
+```
 
-# Add a comment from a file
-gh pr comment $ARGUMENT$ --body-file comment.md
+**Validation**: Confirm the checkout succeeded by verifying the current branch matches the PR branch name (`git branch --show-current`).
 
-# Reply to a specific review thread
-gh api repos/:owner/:repo/pulls/[PR_NUMBER]/reviews/[REVIEW_ID]/replies \
+### 3. Categorize and Present Feedback
+
+The agent organizes each feedback item into one of these categories:
+
+- **Critical**: Security vulnerabilities, bugs, or breaking changes requiring immediate action
+- **Code Quality**: Performance improvements, maintainability, or best-practice violations
+- **Style/Convention**: Formatting, naming, or documentation issues
+- **Suggestions**: Optional improvements or alternative approaches
+
+For each item, the agent presents: the category, the file and line affected, the reviewer's comment, and a recommended action.
+
+### 4. Plan and Implement Accepted Changes
+
+For feedback the user accepts, the agent:
+
+1. Prioritizes changes by impact (critical first) and groups related changes
+2. Identifies dependencies between changes to determine safe ordering
+3. Applies each change using Edit/MultiEdit, verifying the modification compiles or passes lint where applicable
+4. Stages and commits changes with clear messages referencing the review feedback
+
+### 5. Document Decisions in the PR
+
+The agent posts a summary comment on PR #$ARGUMENT$ covering:
+
+- Each feedback item and whether it was accepted, declined, or deferred
+- Rationale for declined items
+- List of commits implementing accepted changes
+
+```bash
+# Post the decision summary as a PR comment
+gh pr comment $ARGUMENT$ --body-file decisions.md
+```
+
+## GitHub CLI Reference
+
+### Responding to Reviews
+```bash
+# Reply to a specific review comment thread
+gh api repos/{owner}/{repo}/pulls/$ARGUMENT$/comments/{comment_id}/replies \
   --method POST \
-  --field body="Reply text"
+  --field body="Response text"
+
+# Post a general PR comment
+gh pr comment $ARGUMENT$ --body "Comment text"
+
+# Post a comment from a file
+gh pr comment $ARGUMENT$ --body-file comment.md
 ```
 
-### Getting PR Information
+### Inspecting the PR
 ```bash
-# View PR details
+# View PR details and status
 gh pr view $ARGUMENT$
 
-# Get PR status and checks
-gh pr status
-
-# List all PRs
-gh pr list
-
-# Get PR diff
+# View the PR diff
 gh pr diff $ARGUMENT$
+
+# Check PR status and CI checks
+gh pr checks $ARGUMENT$
 ```
-
-### Additional Considerations
-- Consider the PR's context (feature branch, hotfix, etc.)
-- Respect team conventions and existing patterns
-- Balance code quality with practical constraints
-
-## Expected Workflow
-1. Fetch and analyze the Claude review
-2. Present organized feedback summary
-3. Discuss each item interactively
-4. Create action plan for accepted changes
-5. Offer implementation assistance
-6. Write summary comment in PR documenting all decisions
-7. Update PR based on decisions
